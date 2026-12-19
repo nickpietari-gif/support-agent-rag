@@ -1,0 +1,12 @@
+{
+  "llm_model": "gemini-3.5-flash-lite",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "kb_dir": "data/kb",
+  "orders_file": "data/orders.csv",
+  "index_dir": "data/index",
+  "chunk_max_chars": 800,
+  "top_k": 3,
+  "min_score": 0.35,
+  "max_steps": 5,
+  "shop_name": "Bright Pixel"
+}

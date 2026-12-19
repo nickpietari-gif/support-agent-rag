@@ -1,0 +1,11 @@
+order_id,email,status,items,total_usd,updated
+BP-1001,anna.k@example.com,delivered,USB-C cable 2m,12.90,2026-12-02
+BP-1002,mark.t@example.com,shipped,Power bank 20000mAh,49.00,2026-12-15
+BP-1003,lena.s@example.com,processing,Laptop sleeve 14in; USB-C charger 65W,78.40,2026-12-18
+BP-1004,john.d@example.com,cancelled,Phone case,19.90,2026-12-10
+BP-1005,maria.g@example.com,shipped,Screen protector x2,15.80,2026-12-16
+BP-1006,tom.w@example.com,delivered,Wireless charger; Phone case,64.80,2026-11-28
+BP-1007,sara.l@example.com,return_requested,Power bank 10000mAh,29.90,2026-12-17
+BP-1008,ali.r@example.com,processing,USB-C hub 7-in-1,119.00,2026-12-19
+BP-1009,nina.p@example.com,delivered,Lightning cable 1m,9.90,2026-12-05
+BP-1010,ivan.m@example.com,shipped,Laptop stand,39.00,2026-12-14

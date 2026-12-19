@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(PYTHONPATH=src .venv/bin/pytest *)",
+      "Bash(.venv/bin/pytest *)"
+    ],
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(.venv/**)",
+      "Read(data/index/**)",
+      "Read(logs/**)",
+      "Read(**/__pycache__/**)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git reset --hard *)",
+      "Bash(git clean *)",
+      "Bash(git checkout main)",
+      "Bash(gh pr merge *)",
+      "Bash(rm -rf *)",
+      "Bash(cat .env*)"
+    ]
+  }
+}

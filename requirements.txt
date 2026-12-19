@@ -1,0 +1,7 @@
+google-genai
+fastembed
+numpy
+mcp
+httpx
+python-dotenv
+pytest
