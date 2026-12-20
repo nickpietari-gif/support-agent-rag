@@ -30,12 +30,12 @@ customer text -> agent loop (Gemini, function calling) -> tools: `search_kb`, `g
 - [x] Tests for kb in `tests/test_kb.py`: empty file, file without headings, very long section, non-.md files ignored.
 
 ## Branch feat/search — embeddings and retrieval
-- [ ] `src/support_agent/embed.py`: `Embedder` protocol with `embed(texts) -> np.ndarray` (normalized vectors); `FastEmbedder` using fastembed and `embedding_model`; `FakeEmbedder` (deterministic, word-hash based) for tests. Add 1 test for `FakeEmbedder`.
-- [ ] `src/support_agent/index.py`: build the index (vectors `.npy` + chunks `.json`) into `index_dir`; CLI `python -m support_agent.index build`; `search(query, k)` with cosine similarity returns chunks with scores. Add 1 happy-path test with `FakeEmbedder`.
-- [ ] Tests for index in `tests/test_index.py`: ranking order, `k` bigger than number of chunks, search before build gives a clear error, rebuild overwrites old index.
+- [x] `src/support_agent/embed.py`: `Embedder` protocol with `embed(texts) -> np.ndarray` (normalized vectors); `FastEmbedder` using fastembed and `embedding_model`; `FakeEmbedder` (deterministic, word-hash based) for tests. Add 1 test for `FakeEmbedder`.
+- [x] `src/support_agent/index.py`: build the index (vectors `.npy` + chunks `.json`) into `index_dir`; CLI `python -m support_agent.index build`; `search(query, k)` with cosine similarity returns chunks with scores. Add 1 happy-path test with `FakeEmbedder`.
+- [x] Tests for index in `tests/test_index.py`: ranking order, `k` bigger than number of chunks, search before build gives a clear error, rebuild overwrites old index.
 
 ## Branch feat/tools — order status and escalation
-- [ ] `src/support_agent/tools.py`: `get_order_status(order_id, email)` reading `orders_file`; email compare is case-insensitive and trimmed; wrong email and unknown order return the same "not found" result. Add 1 happy-path test.
+- [x] `src/support_agent/tools.py`: `get_order_status(order_id, email)` reading `orders_file`; email compare is case-insensitive and trimmed; wrong email and unknown order return the same "not found" result. Add 1 happy-path test.
 - [ ] Tests for order status in `tests/test_tools.py`: wrong email, unknown id, malformed id, email with spaces/capitals.
 - [ ] `escalate_to_human(summary, contact)` in `tools.py`: sends a Telegram message via Bot API with httpx; when the token is missing, dry-run: append to `logs/escalations.jsonl`. Returns `{ok, mode}` and never raises on network errors. Add 1 dry-run test.
 - [ ] Tests for escalation in `tests/test_escalation.py` with mocked httpx: success, Telegram error, timeout, dry-run file content.
