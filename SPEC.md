@@ -25,7 +25,7 @@ customer text -> agent loop (Gemini, function calling) -> tools: `search_kb`, `g
 
 ## Branch feat/kb — config and knowledge base
 - [x] `src/support_agent/config.py`: load `config/config.json` and `.env` into a typed `Settings` object; fail loudly with a clear message if the file or a required key is missing. Add 1 happy-path test in `tests/test_config.py`.
-- [ ] Tests for config in `tests/test_config.py`: missing config file, missing required key, invalid JSON, missing `GEMINI_API_KEY` only fails when the LLM is actually requested.
+- [x] Tests for config in `tests/test_config.py`: missing config file, missing required key, invalid JSON, missing `GEMINI_API_KEY` only fails when the LLM is actually requested.
 - [ ] `src/support_agent/kb.py`: read all `.md` files in `kb_dir`, split into chunks by `##` headings, split long sections at `chunk_max_chars` on paragraph borders; each chunk keeps `source`, `heading`, `text`. Add 1 happy-path test in `tests/test_kb.py`.
 - [ ] Tests for kb in `tests/test_kb.py`: empty file, file without headings, very long section, non-.md files ignored.
 
