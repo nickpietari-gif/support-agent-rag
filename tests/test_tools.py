@@ -1,10 +1,11 @@
 """Tests for the agent tools."""
 
+import json
 from pathlib import Path
 
 import pytest
 
-from support_agent.tools import get_order_status
+from support_agent.tools import escalate_to_human, get_order_status
 
 
 @pytest.fixture
@@ -63,3 +64,15 @@ def test_get_order_status_ignores_email_spaces_and_capitals(orders_file: Path) -
     result = get_order_status("BP-1", "  Buyer@Example.COM ", orders_file=orders_file)
 
     assert result["found"] is True
+
+
+def test_escalate_to_human_without_token_writes_to_log(tmp_path: Path) -> None:
+    log_file = tmp_path / "logs" / "escalations.jsonl"
+
+    result = escalate_to_human(
+        "Refund over $100", "buyer@example.com", bot_token=None, chat_id=None, log_file=log_file
+    )
+
+    record = json.loads(log_file.read_text(encoding="utf-8"))
+    assert result == {"ok": True, "mode": "dry-run"}
+    assert (record["summary"], record["contact"]) == ("Refund over $100", "buyer@example.com")

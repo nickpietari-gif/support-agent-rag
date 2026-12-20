@@ -1,7 +1,14 @@
 """Tools the support agent can call."""
 
 import csv
+import json
+from datetime import datetime, timezone
 from pathlib import Path
+
+import httpx
+
+TELEGRAM_URL = "https://api.telegram.org/bot{token}/sendMessage"
+ESCALATIONS_LOG = Path("logs/escalations.jsonl")
 
 
 def get_order_status(order_id: str, email: str, *, orders_file: Path) -> dict[str, str | bool]:
@@ -16,3 +23,48 @@ def get_order_status(order_id: str, email: str, *, orders_file: Path) -> dict[st
                 details = {key: value for key, value in row.items() if key != "email"}
                 return {"found": True, **details}
     return {"found": False}
+
+
+def escalate_to_human(
+    summary: str,
+    contact: str,
+    *,
+    bot_token: str | None,
+    chat_id: str | None,
+    log_file: Path = ESCALATIONS_LOG,
+) -> dict[str, str | bool]:
+    """Hand the case to a human through Telegram.
+
+    Without a bot token or chat id, the case is only appended to `log_file` (dry-run).
+    Network and Telegram errors give `ok: False` instead of raising.
+    """
+    if not bot_token or not chat_id:
+        _log_escalation(summary, contact, log_file)
+        return {"ok": True, "mode": "dry-run"}
+    text = f"Escalation\nContact: {contact}\n{summary}"
+    return {"ok": _send_telegram(text, bot_token, chat_id), "mode": "telegram"}
+
+
+def _send_telegram(text: str, bot_token: str, chat_id: str) -> bool:
+    """Send a message with the Bot API and report whether Telegram accepted it."""
+    try:
+        response = httpx.post(
+            TELEGRAM_URL.format(token=bot_token),
+            json={"chat_id": chat_id, "text": text},
+            timeout=10,
+        )
+    except httpx.HTTPError:
+        return False
+    return response.is_success
+
+
+def _log_escalation(summary: str, contact: str, log_file: Path) -> None:
+    """Append one escalation as a JSON line."""
+    record = {
+        "time": datetime.now(timezone.utc).isoformat(),
+        "summary": summary,
+        "contact": contact,
+    }
+    log_file.parent.mkdir(parents=True, exist_ok=True)
+    with log_file.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(record, ensure_ascii=False) + "\n")
