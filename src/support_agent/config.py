@@ -27,6 +27,8 @@ class Settings:
     max_steps: int
     shop_name: str
     gemini_api_key: str | None = field(default=None, repr=False)
+    telegram_bot_token: str | None = field(default=None, repr=False)
+    telegram_chat_id: str | None = field(default=None, repr=False)
 
     def require_gemini_api_key(self) -> str:
         """Return the Gemini API key, or fail if it is not set."""
@@ -51,10 +53,11 @@ def load_settings(
 ) -> Settings:
     """Build `Settings`; environment variables take priority over `.env`."""
     data = _read_config(config_path)
-    keys = {f.name: f.type for f in fields(Settings) if f.name != "gemini_api_key"}
+    secrets = ("gemini_api_key", "telegram_bot_token", "telegram_chat_id")
+    keys = {f.name: f.type for f in fields(Settings) if f.name not in secrets}
     missing = [key for key in keys if key not in data]
     if missing:
         raise ConfigError(f"Missing keys in {config_path}: {', '.join(missing)}")
     env = {**dotenv_values(env_file), **os.environ}
     values = {key: cast(data[key]) for key, cast in keys.items()}
-    return Settings(**values, gemini_api_key=env.get("GEMINI_API_KEY"))
+    return Settings(**values, **{name: env.get(name.upper()) for name in secrets})
