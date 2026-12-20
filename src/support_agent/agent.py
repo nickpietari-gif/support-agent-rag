@@ -10,9 +10,8 @@ from typing import Any
 
 from support_agent.config import Settings
 from support_agent.embed import Embedder
-from support_agent.index import search
 from support_agent.llm import LLM, LLMResponse, Message, ToolCall, ToolResult, ToolSpec
-from support_agent.tools import ESCALATIONS_LOG, escalate_to_human, get_order_status
+from support_agent.tools import ESCALATIONS_LOG, escalate_to_human, get_order_status, search_kb
 
 SYSTEM_PROMPT_FILE = Path("prompts/system.md")
 TRACES_LOG = Path("logs/traces.jsonl")
@@ -131,14 +130,14 @@ class Agent:
         return ToolResult(name=call.name, result=result, id=call.id)
 
     def _search_kb(self, query: str) -> dict[str, Any]:
-        """Return the chunks that score at least `min_score`."""
-        hits = search(query, self.settings.top_k, self.embedder, self.settings.index_dir)
-        chunks = [
-            {"source": hit.chunk.source, "heading": hit.chunk.heading, "text": hit.chunk.text}
-            for hit in hits
-            if hit.score >= self.settings.min_score
-        ]
-        return {"found": bool(chunks), "chunks": chunks}
+        """Search the knowledge base."""
+        return search_kb(
+            query,
+            embedder=self.embedder,
+            index_dir=self.settings.index_dir,
+            top_k=self.settings.top_k,
+            min_score=self.settings.min_score,
+        )
 
     def _get_order_status(self, order_id: str, email: str) -> dict[str, Any]:
         """Look the order up in the orders file."""

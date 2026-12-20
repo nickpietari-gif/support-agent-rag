@@ -4,11 +4,27 @@ import csv
 import json
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Any
 
 import httpx
 
+from support_agent.embed import Embedder
+from support_agent.index import search
+
 TELEGRAM_URL = "https://api.telegram.org/bot{token}/sendMessage"
 ESCALATIONS_LOG = Path("logs/escalations.jsonl")
+
+
+def search_kb(
+    query: str, *, embedder: Embedder, index_dir: Path, top_k: int, min_score: float
+) -> dict[str, Any]:
+    """Return the knowledge-base chunks that score at least `min_score`."""
+    chunks = [
+        {"source": hit.chunk.source, "heading": hit.chunk.heading, "text": hit.chunk.text}
+        for hit in search(query, top_k, embedder, index_dir)
+        if hit.score >= min_score
+    ]
+    return {"found": bool(chunks), "chunks": chunks}
 
 
 def get_order_status(order_id: str, email: str, *, orders_file: Path) -> dict[str, str | bool]:

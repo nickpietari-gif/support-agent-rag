@@ -48,7 +48,7 @@ customer text -> agent loop (Gemini, function calling) -> tools: `search_kb`, `g
 - [x] `src/support_agent/chat.py`: CLI chat `python -m support_agent.chat` (type `exit` to quit). Manual check only, no test.
 
 ## Branch feat/mcp — MCP server
-- [ ] `src/support_agent/mcp_server.py`: expose `search_kb`, `get_order_status`, `escalate_to_human` through FastMCP (stdio). Add `.mcp.json.example` showing how to connect it to Claude Code.
+- [x] `src/support_agent/mcp_server.py`: expose `search_kb`, `get_order_status`, `escalate_to_human` through FastMCP (stdio). Add `.mcp.json.example` showing how to connect it to Claude Code.
 - [ ] Test in `tests/test_mcp.py`: the server lists the 3 tools with correct parameter names (in-process, no network).
 
 ## Branch feat/evals — quality measurement
