@@ -37,6 +37,7 @@ def make_agent(tmp_path: Path, llm: FakeLLM) -> Agent:
         embedder=FakeEmbedder(),
         settings=settings,
         escalations_log=tmp_path / "escalations.jsonl",
+        traces_log=tmp_path / "traces.jsonl",
     )
 
 
@@ -52,7 +53,7 @@ def sent_back(llm: FakeLLM) -> ToolResult:
 
 def test_direct_answer(tmp_path: Path) -> None:
     llm = FakeLLM([LLMResponse(text="Hello! How can I help?")])
-    agent = Agent(llm=llm, embedder=FakeEmbedder(), settings=make_settings(tmp_path))
+    agent = make_agent(tmp_path, llm)
 
     result = agent.run("Hi")
 
