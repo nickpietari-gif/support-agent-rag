@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 from support_agent import tools
 from support_agent.config import ConfigError, Settings, load_settings
@@ -15,9 +15,9 @@ def create_server(
     settings: Settings,
     embedder: Embedder,
     escalations_log: Path = tools.ESCALATIONS_LOG,
-) -> FastMCP:
+) -> MCPServer:
     """Build the MCP server with the three support tools."""
-    server = FastMCP("support-agent")
+    server = MCPServer("support-agent")
 
     @server.tool()
     def search_kb(query: str) -> dict[str, Any]:

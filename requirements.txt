@@ -1,7 +1,7 @@
 google-genai
 fastembed
 numpy
-mcp
+mcp>=2
 httpx
 python-dotenv
 pytest
