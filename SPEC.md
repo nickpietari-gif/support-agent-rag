@@ -42,7 +42,7 @@ customer text -> agent loop (Gemini, function calling) -> tools: `search_kb`, `g
 
 ## Branch feat/agent — the agent loop
 - [x] `src/support_agent/llm.py`: `LLM` protocol, `GeminiLLM` (google-genai, function calling, model from config), `FakeLLM` that replays scripted responses for tests.
-- [ ] `prompts/system.md` + `src/support_agent/agent.py`: agent loop with the 3 tools, `max_steps`, returns `AgentResult(answer, steps, escalated)`. Add 1 test with `FakeLLM` (direct answer).
+- [x] `prompts/system.md` + `src/support_agent/agent.py`: agent loop with the 3 tools, `max_steps`, returns `AgentResult(answer, steps, escalated)`. Add 1 test with `FakeLLM` (direct answer).
 - [ ] Tests for the agent in `tests/test_agent.py` with `FakeLLM`: one tool call then answer, low-score search -> "not found" + offer human, `max_steps` reached -> escalation, unknown tool name handled.
 - [ ] Trace logging in `agent.py`: every step appended to `logs/traces.jsonl` with emails masked (`m***@example.com`) and no keys. Tests in `tests/test_trace.py`.
 - [ ] `src/support_agent/chat.py`: CLI chat `python -m support_agent.chat` (type `exit` to quit). Manual check only, no test.
