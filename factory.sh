@@ -37,7 +37,7 @@ for ((i=1; i<=MAX_TASKS; i++)); do
 
   claude -p --model sonnet --max-turns 40 \
     --allowedTools "Read,Write,Edit,Grep,Glob,Agent,Bash(git status),Bash(git diff *),Bash(git add *),Bash(git commit *),Bash(PYTHONPATH=src .venv/bin/pytest *),Bash(.venv/bin/pytest *),Bash(PYTHONPATH=src .venv/bin/python -m *)" \
-    "Read SPEC.md. Take ONLY THE FIRST unchecked item (- [ ]).
+    -- "Read SPEC.md. Take ONLY THE FIRST unchecked item (- [ ]).
      1. Implement it, following CLAUDE.md.
      2. Call the reviewer subagent to check the diff and run the targeted test.
      3. If the reviewer returns REJECTED you have AT MOST 2 attempts to fix the code.
