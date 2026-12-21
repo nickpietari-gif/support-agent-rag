@@ -1,0 +1,24 @@
+# Start the chat with: docker compose run --rm --build chat
+services:
+  chat:
+    build: .
+    # Files written to data/ stay owned by the host user; override if your ids differ.
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    stdin_open: true
+    tty: true
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config:ro
+      # Fail with a clear error if .env is missing instead of creating a directory.
+      - type: bind
+        source: ./.env
+        target: /app/.env
+        read_only: true
+        bind:
+          create_host_path: false
+      - model-cache:/app/.cache
+      - logs:/app/logs
+
+volumes:
+  model-cache:
+  logs:
