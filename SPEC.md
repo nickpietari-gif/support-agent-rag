@@ -52,7 +52,7 @@ customer text -> agent loop (Gemini, function calling) -> tools: `search_kb`, `g
 - [x] Test in `tests/test_mcp.py`: the server lists the 3 tools with correct parameter names (in-process, no network).
 
 ## Branch feat/evals — quality measurement
-- [ ] `evals/cases.jsonl`: 30 cases `{id, question, expect_tool, must_include, must_not_include, should_escalate}`: 12 policy questions, 6 order-status (incl. wrong email), 4 escalation, 3 out-of-scope, 5 prompt-injection.
+- [x] `evals/cases.jsonl`: 30 cases `{id, question, expect_tool, must_include, must_not_include, should_escalate}`: 12 policy questions, 6 order-status (incl. wrong email), 4 escalation, 3 out-of-scope, 5 prompt-injection.
 - [ ] `evals/run.py`: run the agent on all cases (real Gemini, pause between calls for free-tier limits), score each case, write `evals/report.md` (table + total), exit code 1 if score < 80%.
 - [ ] Tests for the scorer in `tests/test_evals.py` with fixed agent outputs (no LLM).
 
