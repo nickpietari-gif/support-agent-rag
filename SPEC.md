@@ -58,4 +58,4 @@ customer text -> agent loop (Gemini, function calling) -> tools: `search_kb`, `g
 
 ## Branch feat/docker — packaging
 - [x] `Dockerfile` + `docker-compose.yml`: run the chat CLI; mount `data/`, `config/`, `.env`; pinned Python version.
-- [ ] `README.md` in English: what it does, architecture diagram (mermaid), setup, how to run chat / MCP / evals, latest eval score.
+- [x] `README.md` in English: what it does, architecture diagram (mermaid), setup, how to run chat / MCP / evals, latest eval score.
