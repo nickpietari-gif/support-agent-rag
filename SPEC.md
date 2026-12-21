@@ -57,5 +57,5 @@ customer text -> agent loop (Gemini, function calling) -> tools: `search_kb`, `g
 - [x] Tests for the scorer in `tests/test_evals.py` with fixed agent outputs (no LLM).
 
 ## Branch feat/docker — packaging
-- [ ] `Dockerfile` + `docker-compose.yml`: run the chat CLI; mount `data/`, `config/`, `.env`; pinned Python version.
+- [x] `Dockerfile` + `docker-compose.yml`: run the chat CLI; mount `data/`, `config/`, `.env`; pinned Python version.
 - [ ] `README.md` in English: what it does, architecture diagram (mermaid), setup, how to run chat / MCP / evals, latest eval score.

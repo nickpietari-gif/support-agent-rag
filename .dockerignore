@@ -1,0 +1,6 @@
+# Send only what the Dockerfile copies; secrets never enter the build context.
+*
+!requirements.txt
+!src/
+!prompts/
+**/__pycache__
