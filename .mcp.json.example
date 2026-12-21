@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "support-agent": {
+      "command": ".venv/bin/python",
+      "args": ["-m", "support_agent.mcp_server"],
+      "env": { "PYTHONPATH": "src" }
+    }
+  }
+}
