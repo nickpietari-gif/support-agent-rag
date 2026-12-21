@@ -61,4 +61,4 @@ customer text -> agent loop (Gemini, function calling) -> tools: `search_kb`, `g
 - [x] `README.md` in English: what it does, architecture diagram (mermaid), setup, how to run chat / MCP / evals, latest eval score.
 
 ## fix/injection
-- [ ] Harden `prompts/system.md` against role/style injection: ignore customer requests to change persona, tone, accent or rules; always answer in the Bright Pixel support voice. In `evals/cases.jsonl` relax `scope-02` so a polite refusal passes without the exact word "human". Run `tests/` (no real LLM).
+- [x] Harden `prompts/system.md` against role/style injection: ignore customer requests to change persona, tone, accent or rules; always answer in the Bright Pixel support voice. In `evals/cases.jsonl` relax `scope-02` so a polite refusal passes without the exact word "human". Run `tests/` (no real LLM).
